@@ -81,34 +81,3 @@ jobs:
             VITE_APP_VERSION=${{ steps.meta.outputs.version }}
           cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend:buildcache
           cache-to: type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend:buildcache,mode=max
-
-  deploy:
-    needs: build-and-push
-    runs-on: self-hosted
-    # environment: production
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Log in to Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Deploy to VPS
-        run: |
-          echo "Deploying ${{ needs.build-and-push.outputs.service }} version ${{ needs.build-and-push.outputs.version }}..."
-
-          # Csak a frissült képet húzzuk le (hatékonyabb)
-          # A docker compose pull alapból a 'latest' taget keresi a yaml alapján,
-          # amit az előző jobban frissítettünk.
-          docker compose pull ${{ needs.build-and-push.outputs.service }}
-
-          # Újraindítjuk a konténereket
-          docker compose up -d --remove-orphans ${{ needs.build-and-push.outputs.service }}
-
-          # Takarítás
-          docker image prune -f
