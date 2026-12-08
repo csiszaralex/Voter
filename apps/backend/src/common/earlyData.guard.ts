@@ -4,6 +4,11 @@ import { Request } from 'express';
 @Injectable()
 export class EarlyDataGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
+    // Since NestJS 12 global guards also run for WebSocket gateway messages, which have no HTTP request.
+    if (context.getType() !== 'http') {
+      return true;
+    }
+
     const request = context.switchToHttp().getRequest<Request>();
 
     const earlyData = request.headers['early-data'];
