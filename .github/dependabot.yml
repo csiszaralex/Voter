@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    # Egy új action kiadást csak 7 nap után javasol, így egy kompromittált
+    # kiadásnak van ideje kiderülni és visszavonásra kerülni.
+    cooldown:
+      default-days: 7
+    # Az összes action frissítés egy PR-ben jön, nem actiononként külön.
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+    # A ")" végű prefix után a Dependabot ": "-ot tesz, így "ci(repo): bump ..." lesz,
+    # ami megfelel a commitlint.config.js scope-enum szabályának.
+    commit-message:
+      prefix: 'ci(repo)'

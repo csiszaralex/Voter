@@ -4,5 +4,6 @@ if command -v fnm &> /dev/null; then
 fi
 
 # 2. Most már van Node, futhat a commitlint
-# pnpm helyett npx-et használunk, mert az biztosan ott van a node mellett
-npx --no -- commitlint --edit "${1}"
+# pnpm exec, nem npx: az npx a lockfile-tól eltérő verziót is futtathat, és Git Bashben
+# rossz mappából indítja a pnpm .bin shimjét (a cli.js-t a repó szülőmappájában keresi)
+pnpm exec commitlint --edit "${1}"
