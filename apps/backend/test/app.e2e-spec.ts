@@ -16,7 +16,15 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer()).get('/').expect(200).expect('Hello World!');
+  afterEach(async () => {
+    await app.close();
+  });
+
+  it('/health/version (GET)', async () => {
+    const res = await request(app.getHttpServer()).get('/health/version').expect(200);
+    const body = res.body as { version: string; timestamp: string };
+
+    expect(typeof body.version).toBe('string');
+    expect(new Date(body.timestamp).toISOString()).toBe(body.timestamp);
   });
 });
