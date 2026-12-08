@@ -1,5 +1,8 @@
+# Node verzió egy helyen; a CI a repó gyökerében lévő .nvmrc-ből olvassa ugyanezt
+ARG NODE_VERSION=26
+
 # --- 1. PRUNER STAGE ---
-FROM node:22-alpine AS pruner
+FROM node:${NODE_VERSION}-alpine AS pruner
 WORKDIR /app
 RUN npm install -g turbo
 COPY . .
@@ -7,9 +10,9 @@ COPY . .
 RUN turbo prune --scope=frontend --docker
 
 # --- 2. BUILDER STAGE ---
-FROM node:22-alpine AS builder
+FROM node:${NODE_VERSION}-alpine AS builder
 WORKDIR /app
-RUN corepack enable
+RUN npm install -g corepack@0.37.0 && corepack enable
 
 # Dependencies telepítése
 COPY --from=pruner /app/out/json/ .
