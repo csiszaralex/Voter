@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "outDir": "dist",
+    "module": "nodenext",
     "rootDir": "src",
     "declaration": true,
     "skipLibCheck": true
