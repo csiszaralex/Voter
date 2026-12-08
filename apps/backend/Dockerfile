@@ -29,7 +29,7 @@ RUN npm install -g corepack@0.37.0 && corepack enable
 COPY --from=pruner /app/out/json/ .
 COPY --from=pruner /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
 # Itt CSAK a production dependency-ket telepítjük
-RUN pnpm install --only=production --ignore-scripts --frozen-lockfile --config.node-linker=hoisted
+RUN pnpm install --prod --ignore-scripts --frozen-lockfile --config.node-linker=hoisted
 
 # --- 4. RUNNER STAGE ---
 FROM node:${NODE_VERSION}-alpine AS runner
