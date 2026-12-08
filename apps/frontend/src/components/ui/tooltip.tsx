@@ -15,7 +15,7 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
   );
 }
 
-const TooltipTrigger = forwardRef<HTMLElement, TooltipPrimitive.Trigger.Props>((props, ref) => {
+const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipPrimitive.Trigger.Props>((props, ref) => {
   return <TooltipPrimitive.Trigger ref={ref} data-slot='tooltip-trigger' {...props} />;
 });
 
