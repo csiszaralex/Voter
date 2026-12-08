@@ -19,3 +19,12 @@ allowBuilds:
   "@parcel/watcher": false
   "@swc/core": false
   esbuild: false
+# Biztonsági javítások olyan tranzitív függőségekre, amelyeket a szülő csomag még nem enged.
+# Mindegyik törölhető, amint a megnevezett szülő maga is a javított verziót kéri.
+overrides:
+  # socket.io-client -> engine.io-client 6.6.x: ws ~8.21.0 (GHSA-37g9-w4hg-h9qr)
+  "engine.io-client>ws": ^8.23.1
+  # jest 30 (jest-runtime, jest-config, test-exclude): glob ^13 (GHSA-qxr8-q827-836c és társai)
+  "glob@<14.0.6": ^14.0.6
+  # test-exclude: minimatch ^10, @nestjs/cli: minimatch 11.0.9 (GHSA-c859-jr93-m5j4 és társai)
+  "minimatch@<11.0.10": ^11.0.10
