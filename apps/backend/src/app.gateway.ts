@@ -25,7 +25,7 @@ import { WebsocketExceptionFilter } from './common/ws-exception.filter';
 @UseFilters(new WebsocketExceptionFilter())
 export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
   @WebSocketServer()
-  server: Server;
+  server!: Server;
   logger = new Logger('AppGateway');
 
   constructor(private readonly appService: AppService) {

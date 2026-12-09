@@ -17,6 +17,7 @@ describe('EarlyDataGuard', () => {
       method,
     };
     return {
+      getType: () => 'http',
       switchToHttp: () => ({
         getRequest: () => request,
       }),
@@ -25,6 +26,15 @@ describe('EarlyDataGuard', () => {
 
   it('should be defined', () => {
     expect(guard).toBeDefined();
+  });
+
+  it('should allow WebSocket gateway messages, which carry no HTTP request', () => {
+    // A global guard also runs for gateway handlers; there switchToHttp() yields the socket.
+    const context = {
+      getType: () => 'ws',
+      switchToHttp: () => ({ getRequest: () => ({}) }),
+    } as unknown as ExecutionContext;
+    expect(guard.canActivate(context)).toBe(true);
   });
 
   it('should allow if no early-data header', () => {

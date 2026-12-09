@@ -30,15 +30,17 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: 'pnpm'
 
       - name: Create Release Pull Request or Publish to Git
         id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          commit: 'chore(repo): version packages'
-          title: 'chore(repo): version packages'
-          publish: pnpm ci:publish
-        env:
-          GITHUB_TOKEN: ${{ secrets.CHANGESET_ACTION_PAT }}
+          commit-message: 'chore(repo): version packages'
+          pr-title: 'chore(repo): version packages'
+          publish-script: pnpm ci:publish
+          github-token: ${{ secrets.CHANGESET_ACTION_PAT }}
+          # A ci:publish maga pusholja a tageket a PAT-tal (ez indítja a deploy.yml-t),
+          # az action csak a GitHub release-eket hozza létre.
+          push-git-tags: false
